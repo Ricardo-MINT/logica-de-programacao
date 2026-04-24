@@ -22,17 +22,19 @@ O projeto está estruturado para refletir diferentes níveis de aprendizado e fe
 O destaque técnico deste repositório é o script de **manutenção proativa**, desenvolvido para manter a saúde do sistema e monitorar o hardware durante sessões de uso intenso (estudos e jogos).
 
 ### `manutencao.sh`
+
 Um utilitário "all-in-one" que executa as seguintes tarefas:
 
-1.  **Gerenciamento de Pacotes:** Utiliza o `apt-get` (preferível em scripts por sua interface estável e previsível) para realizar `autoremove` e `autoclean`. Erros e avisos de CLI são redirecionados para `/dev/null` para manter o output limpo no terminal.
-2.  **Monitoramento de zRAM:** Exibe estatísticas em tempo real da swap comprimida (`zramctl`), permitindo validar se o algoritmo de compressão (`zstd`) está otimizando o uso da memória RAM.
-3.  **Telemetria Térmica (AMD):** Realiza o parsing dos sensores `Tctl` e `edge` específicos da arquitetura Zen (Ryzen 5) através do driver `k10temp`, monitorando a estabilidade térmica do chip.
+1. **Gerenciamento de Pacotes:** Utiliza o `apt-get` (preferível em scripts por sua interface estável e previsível) para realizar `autoremove` e `autoclean`. Erros e avisos de CLI são redirecionados para `/dev/null` para manter o output limpo no terminal.
+2. **Monitoramento de zRAM:** Exibe estatísticas em tempo real da swap comprimida (`zramctl`), permitindo validar se o algoritmo de compressão (`zstd`) está otimizando o uso da memória RAM.
+3. **Telemetria Térmica (AMD):** Realiza o parsing dos sensores `Tctl` e `edge` específicos da arquitetura Zen (Ryzen 5) através do driver `k10temp`, monitorando a estabilidade térmica do chip.
 
 ---
 
 ## 💻 Meu Setup (Contexto de Desenvolvimento)
 
 Para fins de compatibilidade e replicação do ambiente de testes:
+
 * **SO:** Linux Mint 22.3 (Zena)
 * **Kernel:** 6.x+ (Otimizado para hardware moderno)
 * **Hardware:** Lenovo IdeaPad 3 | Ryzen 5 3500U | Vega 8 Graphics
@@ -43,32 +45,38 @@ Para fins de compatibilidade e replicação do ambiente de testes:
 ## ⚙️ Configuração e Instalação (Detalhes Técnicos)
 
 ### 1. Dependências de Monitoramento
+
 Para que a telemetria térmica funcione, é necessário o pacote `lm-sensors` devidamente configurado para detectar os barramentos da placa-mãe:
-``bash
-sudo apt install lm-sensors -y && sudo sensors-detect``
 
-``Nota: Durante o sensors-detect, aceite os valores padrão (YES) para carregar os módulos no kernel.``
+```bash
+sudo apt install lm-sensors -y && sudo sensors-detect
+```
 
-2. Implementação do Comando Global
+> **Nota:** Durante o `sensors-detect`, aceite os valores padrão (YES) para carregar os módulos no kernel.
 
-Para executar o utilitário manutencao de qualquer ponto do sistema sem a necessidade de invocar o caminho relativo (./), o script deve ser movido para o diretório de binários do usuário e o PATH deve ser atualizado:
+### 2. Implementação do Comando Global
 
-``bash``
+Para executar o utilitário `manutencao` de qualquer ponto do sistema sem a necessidade de invocar o caminho relativo (`./`), o script deve ser movido para o diretório de binários do usuário e o PATH deve ser atualizado:
+
+```bash
 # Criar diretório de binários local
-mkdir -p ~/.local/bin``
+mkdir -p ~/.local/bin
 
-``# Adicionar o diretório ao PATH no seu arquivo de configuração do Shell
-echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc``
+# Adicionar o diretório ao PATH no seu arquivo de configuração do Shell
+echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc
 
-``# Aplicar as mudanças imediatamente na sessão atual
-source ~/.bashrc``
+# Aplicar as mudanças imediatamente na sessão atual
+source ~/.bashrc
+```
 
-3. Permissões de Sistema e Uso
+### 3. Permissões de Sistema e Uso
 
 Certifique-se de atribuir permissões de execução ao script antes de tentar rodá-lo:
 
-``# Concede permissão de execução
-chmod +x scripts/manutencao.sh``
+```bash
+# Concede permissão de execução
+chmod +x scripts/manutencao.sh
 
-``# Para rodar manualmente pela primeira vez:
-./scripts/manutencao.sh``
+# Para rodar manualmente pela primeira vez:
+./scripts/manutencao.sh
+```
