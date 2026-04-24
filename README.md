@@ -44,5 +44,31 @@ Para fins de compatibilidade e replicação do ambiente de testes:
 
 ### 1. Dependências de Monitoramento
 Para que a telemetria térmica funcione, é necessário o pacote `lm-sensors` devidamente configurado para detectar os barramentos da placa-mãe:
-```bash
-sudo apt install lm-sensors -y && sudo sensors-detect
+``bash
+sudo apt install lm-sensors -y && sudo sensors-detect``
+
+``Nota: Durante o sensors-detect, aceite os valores padrão (YES) para carregar os módulos no kernel.``
+
+2. Implementação do Comando Global
+
+Para executar o utilitário manutencao de qualquer ponto do sistema sem a necessidade de invocar o caminho relativo (./), o script deve ser movido para o diretório de binários do usuário e o PATH deve ser atualizado:
+
+``bash``
+# Criar diretório de binários local
+mkdir -p ~/.local/bin``
+
+``# Adicionar o diretório ao PATH no seu arquivo de configuração do Shell
+echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc``
+
+``# Aplicar as mudanças imediatamente na sessão atual
+source ~/.bashrc``
+
+3. Permissões de Sistema e Uso
+
+Certifique-se de atribuir permissões de execução ao script antes de tentar rodá-lo:
+
+``# Concede permissão de execução
+chmod +x scripts/manutencao.sh``
+
+``# Para rodar manualmente pela primeira vez:
+./scripts/manutencao.sh``
