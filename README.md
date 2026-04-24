@@ -1,29 +1,33 @@
-# 📚 Lógica de Programação - ADS Fatec
+# 🚀 Lógica de Programação & Automação Linux
 
-Este repositório é dedicado aos meus estudos de Algoritmos e Lógica de Programação no curso de **Análise e Desenvolvimento de Sistemas (Fatec)**. 
-
-O objetivo principal aqui é documentar minha evolução, saindo da base teórica em **Portugol** e aplicando os conceitos em linguagens de mercado, começando pelo **Python**.
-
----
+Repositório dedicado aos meus estudos no curso de **Análise e Desenvolvimento de Sistemas (Fatec)** e automações para o meu ambiente de trabalho no **Linux Mint**.
 
 ## 🛠️ O que você vai encontrar aqui?
 
-Atualmente, o repositório está organizado para mostrar a transição entre a lógica pura e a implementação prática:
+### 1. 📚 Estudos de Lógica (ADS Fatec)
+Documentação da minha evolução saindo da base teórica para linguagens de mercado.
+* **/portugol**: Exercícios originais em `.alg` (Visualg) das aulas de Algoritmos.
+* **/python**: Traduções dos algoritmos para praticar sintaxe e lógica em Python 3.
 
-* **/portugol**: Arquivos originais `.alg` (Visualg) desenvolvidos durante as aulas.
-* **/python**: Versões traduzidas dos mesmos algoritmos para praticar sintaxe, tipos de dados e estruturas de repetição.
+### 2. 🐧 Automação e Shell Scripting
+Scripts que desenvolvi para otimizar meu **Lenovo IdeaPad 3** com processador **Ryzen 5**.
+* **/scripts/manutencao.sh**: Script automatizado que:
+  - Realiza a limpeza de pacotes desnecessários (`apt-get`).
+  - Monitora o status da **zRAM** (essencial para performance em jogos e multitarefa).
+  - Monitora a temperatura do processador via sensores **AMD (k10temp)**.
+* **/config**: Backups de arquivos de configuração do sistema (como o `.bashrc`).
 
-## 💻 Tecnologias Utilizadas
-
-* **Lógica:** Portugol / Pseudocódigo.
-* **Linguagens:** Python 3.
-* **Ambiente de Desenvolvimento:** Linux Mint 22.3 (Zena).
+## 💻 Meu Setup
+* **SO:** Linux Mint 22.3 (Zena)
+* **Hardware:** Ryzen 5 3500U | Vega 8 Graphics | zRAM Configured
+* **Linguagens:** Python, Bash, Portugol
 
 ---
 
-## 🚀 Como rodar os exemplos em Python?
+## 🚀 Como usar os scripts?
 
-Se você estiver em um ambiente Linux (como o Mint/Ubuntu), basta ter o Python 3 instalado e rodar:
+Para usar o script de manutenção de qualquer lugar do terminal:
 
-```bash
-python3 python/nome_do_arquivo.py
+1. Dê permissão de execução:
+   ```bash
+   chmod +x scripts/manutencao.sh
