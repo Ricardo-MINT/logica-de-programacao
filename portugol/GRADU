@@ -1,0 +1,70 @@
+Algoritmo "GRADU"
+// Disciplina   : [Algoritmos e Lógica de Programação]
+// Professor   : Vandré Felipe de Oliveira Nicolau
+// Descrição   : Calcula a média de duas notas
+// Autor(a)    : Ricardo Emanuel de Assis Bispo
+// Data atual  : 18/03/2026
+Var
+// Seção de Declarações das variáveis 
+nome: caracter
+grad: inteiro
+
+Inicio
+// Seção de Comandos, procedimento, funções, operadores, etc... 
+escreval("Esreva seu nome.")
+leia(nome)
+escreval("Digite sua graduação de acordo com as opções a seguir (1-7):")
+
+escreval("1 - Graduado")
+escreval("2 - Especialista")
+escreval("3 - MBA")
+escreval("4 - Mestre")
+escreval("5 - Doutor")
+escreval("6 - PosDoc")
+escreval("7 - Livre Docente")
+escreval("Digite aqui:")
+leia(grad)
+
+
+se (grad < 1) ou (grad > 7) entao
+escreval("Gradução Inválida! Digite entre 1 e 7.")
+senao
+
+se (grad = 1) entao
+escreval("Professor: ", nome ," | Graduação: Graduado")
+senao
+
+se (grad = 2) entao
+escreval("Professor: ", nome ," | Graduação: Especialista")
+senao
+
+se (grad = 3) entao
+escreval("Professor: ", nome ," | Graduação: MBA")
+senao
+
+se (grad = 4) entao
+escreval("Professor: ", nome ," | Graduação: Mestre")
+senao
+
+se (grad = 5) entao
+escreval("Professor: ", nome ," | Graduação: Doutor")
+senao
+
+se (grad = 6) entao
+escreval("Professor: ", nome ," | Graduação: PosDoc")
+senao
+
+se (grad = 7) entao
+escreval("Professor: ", nome ," | Graduação: Livre Docente")
+
+
+
+fimse
+fimse
+fimse
+fimse
+fimse
+fimse
+fimse
+
+Fimalgoritmo
